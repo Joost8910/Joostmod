@@ -1,4 +1,6 @@
 //TODO: Make cool like new Night's Edge
+using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -27,6 +29,20 @@ namespace JoostMod.Items.Tools.Hammers
             Item.tileBoost = 1;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.autoReuse = true;
+        }
+        public override void MeleeEffects(Player player, Rectangle hitbox)
+        {
+            if (Main.rand.NextBool(5))
+            {
+                Dust.NewDustDirect(hitbox.TopLeft(), hitbox.Width, hitbox.Height, DustID.CrimtaneWeapons, player.direction * 1.5f, 0, 150, default, 1.5f);
+            }
+            Dust d = Dust.NewDustDirect(hitbox.TopLeft(), hitbox.Width, hitbox.Height, DustID.CrimsonTorch, player.velocity.X * 0.2f + player.direction * 3, player.velocity.Y * 0.2f, 100, default, 1.25f);
+            d.noGravity = true;
+            d.velocity /= 2f;
+            if (player.ItemAnimationJustStarted)
+            {
+                player.ChangeDir(Math.Sign(Main.MouseWorld.X - player.Center.X));
+            }
         }
 
         public override void AddRecipes()
