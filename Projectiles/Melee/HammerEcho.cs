@@ -71,7 +71,7 @@ namespace JoostMod.Projectiles.Melee
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
         {
             modifiers.DamageVariationScale *= 0;
-            modifiers.ScalingArmorPenetration += 1f;
+            //modifiers.ScalingArmorPenetration += 1f;
             modifiers.HitDirectionOverride = Math.Sign(target.Center.X - Projectile.Center.X);
             if (IsCrit > 0)
             {

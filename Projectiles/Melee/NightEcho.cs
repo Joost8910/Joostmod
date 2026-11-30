@@ -1,12 +1,7 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.ID;
-using System.Collections.Generic;
-using System;
-using Terraria.GameContent.Drawing;
 
 namespace JoostMod.Projectiles.Melee
 {
@@ -26,6 +21,7 @@ namespace JoostMod.Projectiles.Melee
             Projectile.localNPCHitCooldown = -1;
             Projectile.timeLeft = maxTime;
             Projectile.tileCollide = false;
+            Projectile.ArmorPenetration = 30;
             dustId = DustID.Shadowflame;
             echoColor = new Color(65, 34, 127);
         }

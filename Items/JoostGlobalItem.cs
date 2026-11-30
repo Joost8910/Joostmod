@@ -21,6 +21,7 @@ using JoostMod.Items.Accessories;
 using JoostMod.Items.Mounts;
 using JoostMod.Items.Tools;
 using JoostMod.Items.Weapons.Melee;
+using JoostMod.Items.Tools.Hammers;
 
 namespace JoostMod.Items
 {
@@ -214,6 +215,10 @@ namespace JoostMod.Items
                     ModContent.ItemType<DirtBoardItem>() 
                 ];
                 itemLoot.Add(ItemDropRule.OneFromOptions(20, options));
+            }
+            if (item.type == ItemID.LockBox)
+            {
+                itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<AquaHammer>(), 7));
             }
         }
         /*

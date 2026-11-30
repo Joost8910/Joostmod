@@ -4231,6 +4231,8 @@ Mods: {
 			NightsFuryBeam.DisplayName: Nights Fury Beam
 			BloodMoonBeam.DisplayName: Blood Moon Beam
 			NightEcho.DisplayName: Night Echo
+			AquaWave.DisplayName: Aqua Wave
+			BloodEcho.DisplayName: Blood Echo
 		}
 
 		Tiles: {

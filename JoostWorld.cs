@@ -22,6 +22,7 @@ using System;
 using Terraria.IO;
 using Terraria.Localization;
 using static System.Net.WebRequestMethods;
+using JoostMod.Items.Tools.Hammers;
 
 namespace JoostMod
 {
@@ -255,8 +256,8 @@ namespace JoostMod
                 {
                     bool setOne = Main.tile[chest.x, chest.y].TileType == TileID.Containers;
                     bool setTwo = Main.tile[chest.x, chest.y].TileType == TileID.Containers2;
-                    // Frame 0 is Wooden Chests, Frame 1 is Gold Chest, 8 is Rich Mahogany, 17 is Water, 32 is Mushroom, 50 is Granite, 51 is Marble
-                    // Frame 4 of Containers 2 is Dead Man's Chest, 2 is Sandstone Chest
+                    // Frame 0 is Wooden Chests, Frame 1 is Gold Chest, Frame 2 is Locked Gold Chest, 8 is Rich Mahogany, 17 is Water, 32 is Mushroom, 50 is Granite, 51 is Marble
+                    // Frame 4 of Containers 2 is Dead Man's Chest, 10 is Sandstone Chest
                     int frame = Main.tile[chest.x, chest.y].TileFrameX;
                     int id = 0;
                     int id2 = 0;
@@ -310,14 +311,14 @@ namespace JoostMod
                             id2 = ModContent.ItemType<SlimeStar>();
                         }
                     }
-                    if (setOne && frame == 17 * 36)
+                    if (setOne && frame == 17 * 36) // Water
                     {
                         if (WorldGen.genRand.NextBool(3))
                         {
                             id2 = ModContent.ItemType<RainStar>();
                         }
                     }
-                    if (setTwo && frame == 10 * 36)
+                    if (setTwo && frame == 10 * 36) //Sandstone
                     {
                         if (WorldGen.genRand.NextBool(20))
                         {
@@ -326,6 +327,13 @@ namespace JoostMod
                         if (WorldGen.genRand.NextBool(3))
                         {
                             id2 = ModContent.ItemType<SandstormStar>();
+                        }
+                    }
+                    if (setOne && frame == 2 * 36 && Main.wallDungeon[Main.tile[chest.x, chest.y].WallType]) //Locked Gold Chest in Dungeon
+                    {
+                        if (WorldGen.genRand.NextBool(7))
+                        {
+                            id = ModContent.ItemType<AquaHammer>();
                         }
                     }
                     if (id > 0)
