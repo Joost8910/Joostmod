@@ -57,6 +57,7 @@ namespace JoostMod.NPCs
             infectedBlue = false;
             infectedYellow = false;
             sap = false;
+            nailed = false;
             if (!npc.HasBuff(ModContent.BuffType<BoneHurt>()))
             {
                 boneHurtDamage = 1;
@@ -126,9 +127,16 @@ namespace JoostMod.NPCs
                 int nailNum = 0;
                 foreach (Projectile p in Main.ActiveProjectiles)
                 {
-                    if (p.active && p.type == ModContent.ProjectileType<PwnNail>() && p.ai[0] == 1f && p.ai[1] == npc.whoAmI)
+                    if (p.active && p.ai[0] == 1f && p.ai[1] == npc.whoAmI)
                     {
-                        nailNum++;
+                        if (p.type == ModContent.ProjectileType<PwnNail>())
+                        {
+                            nailNum++;
+                        }
+                        if (p.type == ModContent.ProjectileType<TerraNail>())
+                        {
+                            nailNum += 2;
+                        }
                     }
                 }
                 npc.lifeRegen -= nailNum * 2 * 10;

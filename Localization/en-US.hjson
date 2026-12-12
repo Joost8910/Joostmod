@@ -4239,6 +4239,7 @@ Mods: {
 			AquaWave.DisplayName: Aqua Wave
 			BloodEcho.DisplayName: Blood Echo
 			PwnNail.DisplayName: Pwn Nail
+			TerraNail.DisplayName: Terra Nail
 		}
 
 		Tiles: {

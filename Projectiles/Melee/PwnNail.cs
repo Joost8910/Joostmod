@@ -1,5 +1,6 @@
 using JoostMod.Buffs;
 using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -33,6 +34,16 @@ namespace JoostMod.Projectiles.Melee
             width = 18;
             height = 18;
             return base.TileCollideStyle(ref width, ref height, ref fallThrough, ref hitboxCenterFrac);
+        }
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            if (Projectile.ai[2] < 0) // Struck by Hammer
+            {
+                Projectile.ai[0] = 2;
+                Projectile.velocity = oldVelocity;
+                return false;
+            }
+            return true;
         }
         public override void AI()
         {
@@ -86,7 +97,7 @@ namespace JoostMod.Projectiles.Melee
                             Projectile.velocity.Y += 0.3f;
                         }
                     }
-                    Projectile.rotation = MathHelper.Lerp(Projectile.rotation, Projectile.velocity.ToRotation() + MathHelper.PiOver4, 0.5f);
+                    Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver4;
                 }
             }
             if (Projectile.ai[0] == 1) //Struck Target
@@ -120,6 +131,12 @@ namespace JoostMod.Projectiles.Melee
                     }
                 }
             }
+            if (Projectile.ai[0] == 2) // Stuck Tile
+            {
+                Projectile.velocity = Vector2.Zero;
+                Projectile.ai[2] = 1;
+                Projectile.penetrate = 1;
+            }
         }
         public override void OnKill(int timeLeft)
         {
@@ -149,7 +166,7 @@ namespace JoostMod.Projectiles.Melee
                 int earliestNail = Projectile.whoAmI;
                 foreach (Projectile p in Main.ActiveProjectiles)
                 {
-                    if (p.active && p.type == ModContent.ProjectileType<PwnNail>() && p.ai[0] == 1f && p.ai[1] == target.whoAmI)
+                    if (p.active && p.type == Projectile.type && p.ai[0] == 1f && p.ai[1] == target.whoAmI)
                     {
                         nailNum++;
                         if (p.timeLeft < leastTimeLeft)
@@ -169,6 +186,39 @@ namespace JoostMod.Projectiles.Melee
                 target.AddBuff(ModContent.BuffType<Nailed>(), 600);
                 Projectile.localAI[0] = Projectile.Center.X - target.Center.X;
                 Projectile.localAI[1] = Projectile.Center.Y - target.Center.Y;
+            }
+        }
+
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+        {
+            if (Projectile.ai[2] >= 0)
+            {
+                if (Projectile.ai[0] == 0) //Not Struck
+                {
+                    modifiers.FinalDamage *= 0.5f;
+                    modifiers.Knockback *= 0.5f;
+                }
+                if (Projectile.ai[0] == 2) //In Tile
+                {
+                    modifiers.Knockback *= 0.25f;
+                }
+                modifiers.HitDirectionOverride = Math.Sign(target.Center.X - Projectile.Center.X);
+            }
+        }
+        public override void ModifyHitPlayer(Player target, ref Player.HurtModifiers modifiers)
+        {
+            if (Projectile.ai[2] >= 0)
+            {
+                if (Projectile.ai[0] == 0) //Not Struck
+                {
+                    modifiers.FinalDamage *= 0.5f;
+                    modifiers.Knockback *= 0.5f;
+                }
+                if (Projectile.ai[0] == 2) //In Tile
+                {
+                    modifiers.Knockback *= 0.25f;
+                }
+                modifiers.HitDirectionOverride = Math.Sign(target.Center.X - Projectile.Center.X);
             }
         }
         public override bool? CanDamage()

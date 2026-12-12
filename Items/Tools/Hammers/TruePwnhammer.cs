@@ -75,8 +75,8 @@ namespace JoostMod.Items.Tools.Hammers
                     Vector2 vel = new Vector2(player.direction * Main.rand.NextFloat() * 6, (-1 + Main.rand.NextFloat() * -8) * player.gravDir);
                     vel += player.velocity;
                     int type = ModContent.ProjectileType<PwnNail>();
-                    int damage = Item.damage / 2;
-                    float kb = Item.knockBack * 0.5f;
+                    int damage = player.GetWeaponDamage(Item);
+                    float kb = player.GetWeaponKnockback(Item);
                     Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.Center, vel, type, damage, kb, player.whoAmI);
 
                     Item.noMelee = true;
@@ -102,8 +102,8 @@ namespace JoostMod.Items.Tools.Hammers
                 {
                     if (p.ai[0] == 0 && hitbox.Intersects(p.Hitbox) && (p.ai[2] >= 0 || p.owner != player.whoAmI))
                     {
-                        p.damage = Item.damage;
-                        p.knockBack = Item.knockBack;
+                        //p.damage = player.GetWeaponDamage(Item);
+                        //p.knockBack = player.GetWeaponKnockback(Item);
 
                         Vector2 dir = Vector2.Lerp(p.DirectionTo(Main.MouseWorld), player.DirectionTo(Main.MouseWorld), 0.5f);
                         dir.Normalize();
@@ -117,7 +117,6 @@ namespace JoostMod.Items.Tools.Hammers
                 }
             }
         }
-
         public override void AddRecipes()
         {
             CreateRecipe()
