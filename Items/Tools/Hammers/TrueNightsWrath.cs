@@ -25,7 +25,7 @@ namespace JoostMod.Items.Tools.Hammers
             Item.value = 500000;
             Item.rare = ItemRarityID.Yellow;
             Item.UseSound = SoundID.Item1;
-            Item.hammer = 100;
+            Item.hammer = 90;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.tileBoost = 2;
             Item.autoReuse = true;

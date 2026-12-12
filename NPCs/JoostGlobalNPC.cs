@@ -14,7 +14,9 @@ using JoostMod.Items.Weapons.Summon;
 using JoostMod.Items.Weapons.Thrown;
 using JoostMod.NPCs.Bosses.SAX;
 using JoostMod.Projectiles.Accessory;
+using JoostMod.Projectiles.Melee;
 using Microsoft.Xna.Framework;
+using System;
 using System.Data;
 using System.Linq;
 using Terraria;
@@ -42,6 +44,7 @@ namespace JoostMod.NPCs
         public bool infectedBlue = false;
         public bool infectedYellow = false;
         public bool sap = false;
+        public bool nailed = false;
         public float boneHurtDamage = 1;
         public int immunePlayer = -1;
         public override void ResetEffects(NPC npc)
@@ -93,7 +96,7 @@ namespace JoostMod.NPCs
         }
         public override void SetupTravelShop(int[] shop, ref int nextSlot)
         {
-            shop[nextSlot] = ModContent.ItemType<GrabGlove>();
+            shop[nextSlot] = ModContent.ItemType<Items.Weapons.Melee.GrabGlove>();
             nextSlot++;
             shop[nextSlot] = ModContent.ItemType<WonderWaffle>(); //Inexplicably, checking for the moon phase causes an error that prevents the traveling merchant from spawning. Just gonna make the waffles always available like before
             nextSlot++;
@@ -113,6 +116,23 @@ namespace JoostMod.NPCs
                 }
                 npc.lifeRegen -= 30;
                 damage = 1;
+            }
+            if (nailed)
+            {
+                if (npc.lifeRegen > 0)
+                {
+                    npc.lifeRegen = 0;
+                }
+                int nailNum = 0;
+                foreach (Projectile p in Main.ActiveProjectiles)
+                {
+                    if (p.active && p.type == ModContent.ProjectileType<PwnNail>() && p.ai[0] == 1f && p.ai[1] == npc.whoAmI)
+                    {
+                        nailNum++;
+                    }
+                }
+                npc.lifeRegen -= nailNum * 2 * 10;
+                damage = nailNum * 10 / 2;
             }
             if (corruptSoul)
             {

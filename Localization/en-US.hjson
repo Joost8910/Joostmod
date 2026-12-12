@@ -252,6 +252,11 @@ Mods: {
 				DisplayName: Clipped Wings
 				Description: Mods.JoostMod.Buffs.ClippedWings.Description
 			}
+
+			Nailed: {
+				DisplayName: Nailed
+				Description: Mods.JoostMod.Buffs.Nailed.Description
+			}
 		}
 
 		DamageClasses: {
@@ -4233,6 +4238,7 @@ Mods: {
 			NightEcho.DisplayName: Night Echo
 			AquaWave.DisplayName: Aqua Wave
 			BloodEcho.DisplayName: Blood Echo
+			PwnNail.DisplayName: Pwn Nail
 		}
 
 		Tiles: {
