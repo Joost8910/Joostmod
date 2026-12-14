@@ -4240,6 +4240,17 @@ Mods: {
 			BloodEcho.DisplayName: Blood Echo
 			PwnNail.DisplayName: Pwn Nail
 			TerraNail.DisplayName: Terra Nail
+			PwnEcho.DisplayName: Pwn Echo
+			TruePwnProj.DisplayName: True Pwn Proj
+			TrueNightWrathSwingProj.DisplayName: True Night Wrath Swing Proj
+			TrueNightWrathSwing.DisplayName: True Night Wrath Swing
+			TrueNightEcho.DisplayName: True Night Echo
+			TrueBloodSwingProj.DisplayName: True Blood Swing Proj
+			TrueBloodSwing.DisplayName: True Blood Swing
+			TrueBloodEcho.DisplayName: True Blood Echo
+			TerraFirmaSwing.DisplayName: Terra Firma Swing
+			TruePwnSwing.DisplayName: True Pwn Swing
+			TerraEcho.DisplayName: Terra Echo
 		}
 
 		Tiles: {

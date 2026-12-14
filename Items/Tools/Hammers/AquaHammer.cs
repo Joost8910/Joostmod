@@ -43,7 +43,7 @@ namespace JoostMod.Items.Tools.Hammers
         }
         public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            int damage = (int)(hit.SourceDamage * 0.65f);
+            int damage = (int)(hit.SourceDamage * 0.75f);
             float kb = hit.Knockback;
             int c = hit.Crit ? 1 : 0;
             Vector2 pos = target.Hitbox.ClosestPointInRect(player.Center);
@@ -61,7 +61,7 @@ namespace JoostMod.Items.Tools.Hammers
         }
         public override void OnHitPvp(Player player, Player target, Player.HurtInfo hurtInfo)
         {
-            int damage = (int)(hurtInfo.SourceDamage * 0.65f);
+            int damage = (int)(hurtInfo.SourceDamage * 0.75f);
             float kb = hurtInfo.Knockback;
             Vector2 pos = target.Hitbox.ClosestPointInRect(player.Center);
             Vector2 vel = new Vector2(hurtInfo.HitDirection * 3, 0);

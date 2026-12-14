@@ -22,6 +22,7 @@ namespace JoostMod.Projectiles.Melee
             Projectile.timeLeft = maxTime;
             Projectile.tileCollide = false;
             Projectile.ArmorPenetration = 30;
+            Projectile.usesOwnerMeleeHitCD = true;
             dustId = DustID.Crimson;
             echoColor = new Color(244, 34, 34);
         }

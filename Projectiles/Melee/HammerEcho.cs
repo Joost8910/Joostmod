@@ -51,7 +51,8 @@ namespace JoostMod.Projectiles.Melee
         {
             if (Recursion > 0)
             {
-                Projectile P = Projectile.NewProjectileDirect(Projectile.GetSource_OnHit(victim), pos, Vector2.Zero, Projectile.type, (int)(Projectile.damage * recursionDamageScaling), 0, Projectile.owner, MaxScale * recursionSizeScaling, IsCrit, Recursion - 1);
+                Projectile P = Projectile.NewProjectileDirect(Projectile.GetSource_OnHit(victim), pos, Vector2.Zero, Projectile.type, (int)(Projectile.damage * recursionDamageScaling), 0, Projectile.owner, MaxScale * recursionSizeScaling, 0, Recursion - 1);
+                P.usesOwnerMeleeHitCD = false;
                 if (victim.GetType() == typeof(NPC))
                 {
                     P.localNPCImmunity[victim.whoAmI] = -1;

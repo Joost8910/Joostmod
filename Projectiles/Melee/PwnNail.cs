@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -18,8 +19,8 @@ namespace JoostMod.Projectiles.Melee
         }
         public override void SetDefaults()
         {
-            Projectile.width = 34;
-            Projectile.height = 34;
+            Projectile.width = 30;
+            Projectile.height = 30;
             Projectile.aiStyle = -1; // ProjAIStyleID.StickProjectile;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee;
@@ -186,6 +187,7 @@ namespace JoostMod.Projectiles.Melee
                 target.AddBuff(ModContent.BuffType<Nailed>(), 600);
                 Projectile.localAI[0] = Projectile.Center.X - target.Center.X;
                 Projectile.localAI[1] = Projectile.Center.Y - target.Center.Y;
+
             }
         }
 

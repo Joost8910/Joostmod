@@ -18,8 +18,8 @@ namespace JoostMod.Projectiles.Melee
         }
         public override void SetDefaults()
         {
-            Projectile.width = 54;
-            Projectile.height = 54;
+            Projectile.width = 36;
+            Projectile.height = 36;
             Projectile.aiStyle = -1; // ProjAIStyleID.StickProjectile;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee;
