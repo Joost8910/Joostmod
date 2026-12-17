@@ -138,7 +138,7 @@ namespace JoostMod.Items.Tools.Hammers
             {
                 Player player = Main.player[Projectile.owner];
                 int damage = damageDone;
-                float scale = 1.35f * player.GetAdjustedItemScale(player.HeldItem);
+                float scale = 1.3f * player.GetAdjustedItemScale(player.HeldItem);
                 int c = hit.Crit ? 1 : 0;
                 Vector2 pos = target.Hitbox.ClosestPointInRect(Projectile.Center);
                 if (c > 0)
@@ -163,7 +163,7 @@ namespace JoostMod.Items.Tools.Hammers
             {
                 Player player = Main.player[Projectile.owner];
                 int damage = info.Damage;
-                float scale = 1.35f * player.GetAdjustedItemScale(player.HeldItem);
+                float scale = 1.3f * player.GetAdjustedItemScale(player.HeldItem);
                 Vector2 pos = target.Hitbox.ClosestPointInRect(Projectile.Center);
                 SoundEngine.PlaySound(SoundID.Item144.WithPitchOffset(-0.5f).WithVolumeScale(0.35f), pos);
                 Projectile.NewProjectile(Projectile.GetSource_OnHit(target), pos, Vector2.Zero, ModContent.ProjectileType<TrueNightEcho>(), damage, 0, Projectile.owner, scale);

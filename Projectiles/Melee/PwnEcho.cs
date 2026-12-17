@@ -21,9 +21,9 @@ namespace JoostMod.Projectiles.Melee
             Projectile.localNPCHitCooldown = -1;
             Projectile.timeLeft = maxTime;
             Projectile.tileCollide = false;
-            Projectile.ArmorPenetration = 30;
+            Projectile.ArmorPenetration = 20;
             //Projectile.usesOwnerMeleeHitCD = true;
-            critSizeScale = 1.65f;
+            critSizeScale = 1.6f;
             dustId = DustID.HallowedTorch;
             echoColor = new Color(255, 94, 179);
         }

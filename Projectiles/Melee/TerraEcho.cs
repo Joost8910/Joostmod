@@ -21,12 +21,11 @@ namespace JoostMod.Projectiles.Melee
             Projectile.localNPCHitCooldown = -1;
             Projectile.timeLeft = maxTime;
             Projectile.tileCollide = false;
-            Projectile.ArmorPenetration = 30;
+            Projectile.ArmorPenetration = 25;
 
             dustId = DustID.TerraBlade;
             echoColor = new Color(151, 255, 125);
             critSizeScale = 1.65f;
-            recursionDamageScaling = 0.25f;
         }
 
     }
